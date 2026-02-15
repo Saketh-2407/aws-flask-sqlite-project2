@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Re-login</title>
+  <style>
+    body { font-family: Arial; margin: 30px; }
+    .card { max-width: 420px; padding: 20px; border: 1px solid #ddd; border-radius: 10px; }
+    input { width: 100%; padding: 10px; margin: 8px 0; }
+    button { padding: 10px 14px; cursor: pointer; }
+    .msg { color: #b00; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Re-login</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="msg">
+          {% for m in messages %}<div>{{ m }}</div>{% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/login">
+      <label>Username</label>
+      <input type="text" name="username" required />
+
+      <label>Password</label>
+      <input type="password" name="password" required />
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p style="margin-top:12px;">
+      New user? <a href="/register">Go to registration</a>
+    </p>
+  </div>
+</body>
+</html>
